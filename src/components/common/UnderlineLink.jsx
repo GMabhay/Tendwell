@@ -5,7 +5,7 @@ const UNDERLINE_MOTION_CLASSES = [
   'relative',
   'after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0',
   'after:origin-left after:scale-x-100',
-  'after:transition-transform after:duration-450 after:ease-[cubic-bezier(0.65,0,0.35,1)]',
+  'after:transition-transform after:duration-350 after:ease-[cubic-bezier(0.65,0,0.35,1)]',
   'hover:after:origin-right hover:after:scale-x-0',
   'focus-visible:after:origin-right focus-visible:after:scale-x-0',
   'motion-reduce:after:transition-none',

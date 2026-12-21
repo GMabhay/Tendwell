@@ -1,39 +1,41 @@
 import { UTILITY_LINKS } from '../../data/navigation'
 import { UnderlineLink } from '../common/UnderlineLink'
 
+// Like the live site, the note and links wrap onto two rows on small screens
+// instead of hiding, and the "New" badge is dropped below 480px.
 export function AnnouncementBar() {
   return (
-    <div className="bg-forest text-cream">
-      <div className="mx-auto flex min-h-[42px] max-w-[1280px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2 text-[0.8125rem] sm:px-8 lg:px-10">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center rounded-full bg-sun px-2.5 py-0.5 text-[0.72rem] font-bold tracking-[0.01em] text-ink">
+    <div className="bg-forest text-[0.8125rem] text-on-dark-soft">
+      <div className="mx-auto flex min-h-10 max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-2 px-gutter py-1.5">
+        <p className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-sun px-2 py-px font-bold text-ink max-[480px]:hidden">
             New
           </span>
-          <p className="text-cream/95">
+          <span>
             Our 2025 impact report is out.{' '}
             <UnderlineLink
               href="#impact-report"
-              lineClassName="after:h-px after:bg-cream/65"
-              className="inline-block font-medium text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun"
+              lineClassName="after:h-px after:bg-current"
+              className="inline-block text-cream transition-colors hover:text-sun-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun"
             >
               Read the report
             </UnderlineLink>
-          </p>
-        </div>
+          </span>
+        </p>
 
-        <nav
-          aria-label="Utility navigation"
-          className="hidden items-center gap-5 md:flex lg:gap-6"
-        >
-          {UTILITY_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="whitespace-nowrap font-medium text-cream/90 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Utility navigation">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 whitespace-nowrap">
+            {UTILITY_LINKS.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  className="text-cream transition-colors hover:text-sun-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       </div>
     </div>

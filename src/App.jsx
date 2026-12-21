@@ -1,6 +1,7 @@
 import { AnnouncementBar } from './components/layout/AnnouncementBar'
 import { Navbar } from './components/layout/Navbar'
 import { HeroSection } from './components/sections/HeroSection'
+import { ImpactSection } from './components/sections/ImpactSection'
 
 function App() {
   return (
@@ -9,6 +10,7 @@ function App() {
       <Navbar />
       <main>
         <HeroSection />
+        <ImpactSection />
       </main>
     </div>
   )

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { NAV_ITEMS, UTILITY_LINKS } from '../../data/navigation'
+import { NAV_ITEMS } from '../../data/navigation'
 import { BrandLogo } from '../common/BrandLogo'
 import { Button } from '../common/Button'
 import { UnderlineLink } from '../common/UnderlineLink'
@@ -11,11 +11,35 @@ const ICON_TONES = {
   clay: 'bg-clay-soft',
 }
 
+// Same value as --breakpoint-nav in index.css.
+const DESKTOP_NAV_QUERY = '(min-width: 67.5rem)'
+
+function OverviewLink({ item, onNavigate, ...props }) {
+  return (
+    <UnderlineLink
+      href={item.href}
+      onClick={onNavigate}
+      className="group/overview inline-flex items-center gap-2 py-1 font-semibold text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
+      {...props}
+    >
+      <span>Overview: {item.label}</span>
+      <img
+        src="/svgs/arrow-pine.svg"
+        alt=""
+        width="20"
+        height="20"
+        className="h-5 w-5 transition-transform duration-350 ease-out group-hover/overview:translate-x-1"
+      />
+    </UnderlineLink>
+  )
+}
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [openDropdown, setOpenDropdown] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState(null)
+  const [panelTop, setPanelTop] = useState(0)
   const navRef = useRef(null)
 
   useEffect(() => {
@@ -46,6 +70,18 @@ export function Navbar() {
     }
   }, [])
 
+  // Crossing the desktop breakpoint closes any open menu, so the page never stays scroll-locked.
+  useEffect(() => {
+    const desktopNav = window.matchMedia(DESKTOP_NAV_QUERY)
+    const closeMenus = () => {
+      setMobileMenuOpen(false)
+      setMobileExpanded(null)
+      setOpenDropdown(null)
+    }
+    desktopNav.addEventListener('change', closeMenus)
+    return () => desktopNav.removeEventListener('change', closeMenus)
+  }, [])
+
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''
     return () => {
@@ -53,41 +89,50 @@ export function Navbar() {
     }
   }, [mobileMenuOpen])
 
+  const toggleMobileMenu = () => {
+    // The panel fills the screen below the header, so measure where the header ends.
+    if (!mobileMenuOpen && navRef.current) {
+      setPanelTop(navRef.current.getBoundingClientRect().bottom)
+    }
+    setMobileMenuOpen((open) => !open)
+  }
+
+  const closeMobileMenu = () => setMobileMenuOpen(false)
+
   return (
     <header
       ref={navRef}
-      className={`sticky top-0 z-50 transition-colors duration-200 ${
-        isScrolled
-          ? 'border-b border-line bg-cream/95 backdrop-blur-md'
-          : 'border-b border-line/70 bg-cream'
+      className={`sticky top-0 z-50 border-b bg-cream/94 backdrop-blur-[14px] transition-colors duration-350 ${
+        isScrolled ? 'border-ink/14' : 'border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-4 px-5 sm:h-[82px] sm:px-8 lg:px-10">
-        <BrandLogo />
+      <div className="mx-auto flex min-h-18 max-w-page items-center gap-3 px-gutter max-[480px]:gap-2 nav:min-h-20 nav:gap-8">
+        <BrandLogo className="mr-auto" />
 
-        {/* Desktop navigation */}
-        <div className="hidden items-center gap-3 lg:flex xl:gap-5">
-          <nav aria-label="Main navigation" className="flex items-center gap-0.5 xl:gap-1">
+        {/* Desktop navigation (1080px and up) */}
+        <nav aria-label="Main navigation" className="hidden nav:block">
+          <ul className="flex items-center gap-0.5">
             {NAV_ITEMS.map((item, index) => {
               const hasDropdown = Boolean(item.dropdown?.length)
               const isOpen = openDropdown === item.label
-              // Menus in the right half of the nav open leftward so they stay on screen.
-              const alignEnd = index >= NAV_ITEMS.length / 2
+              // The last two items open their menu leftward so it stays on screen.
+              const alignEnd = index >= NAV_ITEMS.length - 2
 
               if (!hasDropdown) {
                 return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="rounded-full px-3.5 py-2 text-[0.95rem] font-medium whitespace-nowrap text-ink transition-colors duration-200 hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
-                  >
-                    {item.label}
-                  </a>
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      className="inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-[1.0625rem] font-medium whitespace-nowrap text-ink transition-colors duration-350 hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
                 )
               }
 
               return (
-                <div
+                <li
                   key={item.label}
                   className="relative"
                   onMouseEnter={() => setOpenDropdown(item.label)}
@@ -98,7 +143,7 @@ export function Navbar() {
                     onClick={() => setOpenDropdown(isOpen ? null : item.label)}
                     aria-expanded={isOpen}
                     aria-haspopup="menu"
-                    className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-2 text-[0.95rem] font-medium whitespace-nowrap text-ink transition-colors duration-200 hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine ${
+                    className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-[1.0625rem] font-medium whitespace-nowrap text-ink transition-colors duration-350 hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine ${
                       isOpen ? 'bg-sand' : ''
                     }`}
                   >
@@ -106,11 +151,9 @@ export function Navbar() {
                     <img
                       src="/svgs/chevron-ink.svg"
                       alt=""
-                      width="15"
-                      height="15"
-                      className={`h-[15px] w-[15px] opacity-80 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
+                      width="16"
+                      height="16"
+                      className={`h-4 w-4 transition-transform duration-350 ${isOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
 
@@ -122,126 +165,96 @@ export function Navbar() {
                       <div
                         role="menu"
                         aria-label={item.label}
-                        className="w-[636px] animate-dropdown-in motion-reduce:animate-none rounded-[22px] border border-line/70 bg-ivory p-3 shadow-[var(--shadow-dropdown)]"
+                        className="w-160 animate-dropdown-in rounded-[28px] border border-ink/14 bg-ivory p-3 shadow-soft motion-reduce:animate-none"
                       >
-                        <div className="grid grid-cols-2 gap-y-0.5">
+                        <div className="grid grid-cols-2 gap-1">
                           {item.dropdown.map((subItem) => (
                             <a
                               key={subItem.title}
                               role="menuitem"
                               href={subItem.href}
                               onClick={() => setOpenDropdown(null)}
-                              className="flex items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors duration-200 hover:bg-sand/55 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-pine"
+                              className="grid grid-cols-[auto_1fr] items-center gap-x-3 rounded-[18px] px-3 py-2.5 text-ink transition-colors duration-350 hover:bg-sand focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-pine"
                             >
                               <span
-                                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${ICON_TONES[subItem.tone] ?? 'bg-cream'}`}
+                                className={`row-span-2 grid h-10 w-10 place-items-center rounded-full ${ICON_TONES[subItem.tone] ?? 'bg-cream'}`}
                               >
-                                <img
-                                  src={subItem.icon}
-                                  alt=""
-                                  width="19"
-                                  height="19"
-                                  className="h-[19px] w-[19px]"
-                                />
+                                <img src={subItem.icon} alt="" width="20" height="20" className="h-5 w-5" />
                               </span>
-                              <span className="flex min-w-0 flex-col">
-                                <span className="text-[1rem] leading-[1.3] font-semibold text-ink">
-                                  {subItem.title}
-                                </span>
-                                <span className="mt-0.5 text-[0.875rem] leading-[1.35] text-ink-muted">
-                                  {subItem.description}
-                                </span>
+                              <span className="leading-[1.3] font-semibold">{subItem.title}</span>
+                              <span className="text-[0.9375rem] leading-[1.35] text-ink-muted">
+                                {subItem.description}
                               </span>
                             </a>
                           ))}
                         </div>
 
-                        <div className="mt-2.5 rounded-2xl bg-sand px-6 py-4">
-                          <UnderlineLink
+                        <div className="mt-3 flex rounded-[18px] bg-sand px-6 py-4 text-[0.9375rem]">
+                          <OverviewLink
+                            item={item}
                             role="menuitem"
-                            href={item.href}
-                            onClick={() => setOpenDropdown(null)}
-                            className="group/overview inline-flex items-center gap-2.5 pb-1 text-[0.9rem] font-semibold text-pine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine"
-                          >
-                            <span>Overview: {item.label}</span>
-                            <img
-                              src="/svgs/arrow-pine.svg"
-                              alt=""
-                              width="18"
-                              height="18"
-                              className="h-[18px] w-[18px] transition-transform duration-200 ease-out group-hover/overview:translate-x-1"
-                            />
-                          </UnderlineLink>
+                            onNavigate={() => setOpenDropdown(null)}
+                          />
                         </div>
                       </div>
                     </div>
                   )}
-                </div>
+                </li>
               )
             })}
-          </nav>
+          </ul>
+        </nav>
 
-          <Button href="#donate" variant="primary" size="sm" className="ml-1">
-            <img
-              src="/svgs/heart-ink.svg"
-              alt=""
-              width="17"
-              height="17"
-              className="h-[17px] w-[17px] transition-transform duration-200 group-hover:scale-110"
-            />
-            <span>Donate</span>
-          </Button>
-        </div>
+        <Button href="#donate" variant="primary" size="sm" className="max-[480px]:px-[1.125rem]">
+          <img
+            src="/svgs/heart-ink.svg"
+            alt=""
+            width="18"
+            height="18"
+            className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-110 max-[480px]:hidden"
+          />
+          <span>Donate</span>
+        </Button>
 
-        {/* Mobile controls */}
-        <div className="flex items-center gap-2.5 lg:hidden">
-          <Button href="#donate" variant="primary" size="sm" className="px-4 py-2 text-[0.875rem]">
-            <img
-              src="/svgs/heart-ink.svg"
-              alt=""
-              width="15"
-              height="15"
-              className="h-[15px] w-[15px]"
-            />
-            <span>Donate</span>
-          </Button>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine"
-          >
-            <img
-              src={mobileMenuOpen ? '/svgs/close-ink.svg' : '/svgs/menu-ink.svg'}
-              alt=""
-              width="22"
-              height="22"
-              className="h-[22px] w-[22px]"
-            />
-          </button>
-        </div>
+        {/* Menu button (below 1080px) */}
+        <button
+          type="button"
+          onClick={toggleMobileMenu}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-menu"
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink/28 transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine nav:hidden"
+        >
+          <img
+            src={mobileMenuOpen ? '/svgs/close-ink.svg' : '/svgs/menu-ink.svg'}
+            alt=""
+            width="20"
+            height="20"
+            className="h-5 w-5"
+          />
+        </button>
       </div>
 
-      {/* Mobile navigation drawer */}
+      {/* Menu panel (below 1080px): drops down over the page and scrolls on its own */}
       {mobileMenuOpen && (
-        <div className="border-t border-line bg-cream lg:hidden">
-          <nav
-            aria-label="Mobile navigation"
-            className="mx-auto max-h-[calc(100dvh-76px)] max-w-[1280px] overflow-y-auto px-5 py-5 sm:px-8"
-          >
-            <ul className="flex flex-col gap-1">
+        <div
+          id="mobile-menu"
+          style={{ '--panel-top': `${panelTop}px` }}
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--panel-top))] overflow-y-auto border-t border-ink/14 bg-cream px-gutter pt-4 pb-12 shadow-[0_30px_40px_-30px_rgba(22,48,42,0.35)] nav:hidden"
+        >
+          <nav aria-label="Main navigation" className="mx-auto max-w-page">
+            <ul className="grid">
               {NAV_ITEMS.map((item) => {
                 const hasDropdown = Boolean(item.dropdown?.length)
                 const isExpanded = mobileExpanded === item.label
 
                 if (!hasDropdown) {
                   return (
-                    <li key={item.label}>
+                    <li key={item.label} className="border-b border-ink/14">
                       <a
                         href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block rounded-xl px-3.5 py-3 text-[1rem] font-medium text-ink transition-colors hover:bg-sand"
+                        onClick={closeMobileMenu}
+                        className="flex min-h-14 items-center font-display text-[1.375rem] text-ink transition-colors hover:text-pine"
                       >
                         {item.label}
                       </a>
@@ -250,74 +263,55 @@ export function Navbar() {
                 }
 
                 return (
-                  <li key={item.label}>
+                  <li key={item.label} className="border-b border-ink/14">
                     <button
                       type="button"
                       onClick={() => setMobileExpanded(isExpanded ? null : item.label)}
                       aria-expanded={isExpanded}
-                      className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-3 text-left text-[1rem] font-medium text-ink transition-colors hover:bg-sand"
+                      className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-2 text-left font-display text-[1.375rem] text-ink transition-colors hover:text-pine"
                     >
                       <span>{item.label}</span>
                       <img
                         src="/svgs/chevron-ink.svg"
                         alt=""
-                        width="16"
-                        height="16"
-                        className={`h-4 w-4 transition-transform duration-200 ${
-                          isExpanded ? 'rotate-180' : ''
-                        }`}
+                        width="24"
+                        height="24"
+                        className={`h-6 w-6 transition-transform duration-350 ${isExpanded ? 'rotate-180' : ''}`}
                       />
                     </button>
+
                     {isExpanded && (
-                      <ul className="mt-1 mb-2 ml-3 flex flex-col gap-1 border-l border-ink/12 pl-3">
-                        {item.dropdown.map((subItem) => (
-                          <li key={subItem.title}>
-                            <a
-                              href={subItem.href}
-                              onClick={() => setMobileMenuOpen(false)}
-                              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.93rem] text-ink transition-colors hover:bg-sand/80"
-                            >
-                              <span
-                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${ICON_TONES[subItem.tone] ?? 'bg-cream'}`}
+                      <div className="pb-4">
+                        <ul className="grid gap-1">
+                          {item.dropdown.map((subItem) => (
+                            <li key={subItem.title}>
+                              <a
+                                href={subItem.href}
+                                onClick={closeMobileMenu}
+                                className="grid grid-cols-[auto_1fr] items-center gap-x-3 rounded-[18px] px-3 py-2.5 text-ink transition-colors duration-350 hover:bg-sand"
                               >
-                                <img
-                                  src={subItem.icon}
-                                  alt=""
-                                  width="16"
-                                  height="16"
-                                  className="h-4 w-4"
-                                />
-                              </span>
-                              <span className="flex flex-col">
-                                <span className="font-medium">{subItem.title}</span>
-                                <span className="text-[0.8rem] text-ink-muted">
+                                <span
+                                  className={`row-span-2 grid h-10 w-10 place-items-center rounded-full ${ICON_TONES[subItem.tone] ?? 'bg-cream'}`}
+                                >
+                                  <img src={subItem.icon} alt="" width="20" height="20" className="h-5 w-5" />
+                                </span>
+                                <span className="leading-[1.3] font-semibold">{subItem.title}</span>
+                                <span className="text-[0.9375rem] leading-[1.35] text-ink-muted">
                                   {subItem.description}
                                 </span>
-                              </span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="mt-2 px-3 pt-3 text-[0.9375rem]">
+                          <OverviewLink item={item} onNavigate={closeMobileMenu} />
+                        </p>
+                      </div>
                     )}
                   </li>
                 )
               })}
             </ul>
-
-            <div className="mt-5 border-t border-ink/10 pt-5 md:hidden">
-              <div className="flex flex-wrap gap-x-5 gap-y-2.5 px-3.5 text-[0.875rem] text-ink-muted">
-                {UTILITY_LINKS.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="font-medium transition-colors hover:text-ink"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
           </nav>
         </div>
       )}
