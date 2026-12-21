@@ -1,8 +1,16 @@
+import { AnnouncementBar } from './components/layout/AnnouncementBar'
+import { Navbar } from './components/layout/Navbar'
+import { HeroSection } from './components/sections/HeroSection'
+
 function App() {
   return (
-    <main>
-      <h1>Tendwell</h1>
-    </main>
+    <div className="min-h-screen bg-cream text-ink">
+      <AnnouncementBar />
+      <Navbar />
+      <main>
+        <HeroSection />
+      </main>
+    </div>
   )
 }
 
