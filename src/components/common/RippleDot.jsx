@@ -1,17 +1,9 @@
-const RING_CLASSES =
-  'pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-[#2e6b55]/55 bg-[#2e6b55]/12 motion-reduce:animate-none'
-
-export function RippleDot({ size = 'md', className = '' }) {
-  const sizeClass = size === 'sm' ? 'h-2 w-2' : 'h-2.5 w-2.5'
-
+// Live-status dot: a solid 10px dot with one thin ring pulsing outward from it.
+export function RippleDot({ className = '' }) {
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center ${sizeClass} ${className}`}
       aria-hidden="true"
-    >
-      <span className={`${RING_CLASSES} animate-droplet-ripple`} />
-      <span className={`${RING_CLASSES} animate-droplet-ripple-delayed`} />
-      <span className="relative h-full w-full animate-droplet-core rounded-full bg-pine-soft motion-reduce:animate-none" />
-    </span>
+      className={`relative h-2.5 w-2.5 flex-none rounded-full bg-pine-soft after:absolute after:-inset-[5px] after:animate-pulse-ring after:rounded-full after:border-[1.5px] after:border-pine-soft after:opacity-50 motion-reduce:after:animate-none ${className}`}
+    />
   )
 }

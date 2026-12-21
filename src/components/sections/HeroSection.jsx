@@ -80,8 +80,8 @@ export function HeroSection() {
 
           {/* Floating card: Field teams status */}
           <div className="absolute top-[20%] -right-1 z-20 min-[600px]:-right-6">
-            <div className="flex max-w-64 animate-float items-center gap-2.5 rounded-full border border-line/80 bg-ivory py-2.5 pr-4 pl-3 shadow-[var(--shadow-pill)] will-change-transform motion-reduce:animate-none">
-              <RippleDot size="md" />
+            <div className="flex max-w-64 animate-float items-center gap-2.5 rounded-full bg-ivory py-2.5 pr-4 pl-3 shadow-soft will-change-transform motion-reduce:animate-none">
+              <RippleDot />
               <p className="text-[0.9375rem] leading-[1.3] font-semibold text-ink">
                 {HERO_CONTENT.statusBadge.text}
               </p>
@@ -90,9 +90,8 @@ export function HeroSection() {
 
           {/* Floating card: Water clarity metric */}
           <div className="absolute bottom-[9%] -left-2 z-20 min-[600px]:-left-8">
-            <div className="grid w-54 animate-float-alt gap-2 rounded-[18px] border border-line/80 bg-ivory p-4 shadow-[var(--shadow-card)] will-change-transform motion-reduce:animate-none">
+            <div className="grid w-54 animate-float-alt gap-2 rounded-[18px] bg-ivory p-4 shadow-soft will-change-transform motion-reduce:animate-none">
               <div className="flex items-center gap-2">
-                <RippleDot size="sm" />
                 <p className="text-[0.8125rem] font-semibold tracking-[0.02em] text-ink-muted">
                   {HERO_CONTENT.metricCard.label}
                 </p>
