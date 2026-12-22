@@ -1,4 +1,5 @@
 import { AnnouncementBar } from './components/layout/AnnouncementBar'
+import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { EventsSection } from './components/sections/EventsSection'
 import { HeroSection } from './components/sections/HeroSection'
@@ -38,6 +39,7 @@ function App() {
         <NewsSection />
         <NewsletterSection />
       </main>
+      <Footer />
     </div>
   )
 }

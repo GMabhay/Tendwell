@@ -16,7 +16,11 @@ export function NewsletterSection() {
   const emailId = `${id}-email`
 
   return (
-    <section aria-labelledby={titleId} className="bg-cream pb-[clamp(4.5rem,2.5rem+7vw,8rem)]">
+    <section
+      id="newsletter"
+      aria-labelledby={titleId}
+      className="bg-cream pb-[clamp(4.5rem,2.5rem+7vw,8rem)]"
+    >
       <div className="mx-auto max-w-page px-gutter">
         <Reveal className="relative grid items-center gap-8 overflow-hidden rounded-[clamp(28px,4vw,48px)] bg-sun p-[clamp(1.75rem,5vw,4rem)] text-ink min-[1000px]:grid-cols-2 min-[1000px]:gap-16">
           {/* Decorative circles in the bottom-right corner. */}
