@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { Controller } from 'react-hook-form'
 import chevronInk from '../../assets/svgs/chevron-ink.svg'
 import { FieldError, FieldHint, FieldLabel } from './FieldParts'
-import { controlClasses, describedBy } from './fieldUtils'
+import { controlClasses, describedBy } from './utils/fieldUtils'
 
 // Native <select> connected to React Hook Form through <Controller>. A native select is the most
 // accessible choice: every browser, phone and screen reader already knows how to use it.

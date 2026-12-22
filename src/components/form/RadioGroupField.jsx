@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { Controller } from 'react-hook-form'
 import { FieldError, FieldHint, FieldLabel } from './FieldParts'
-import { describedBy } from './fieldUtils'
+import { describedBy } from './utils/fieldUtils'
 
 // Group of radio buttons connected to React Hook Form through <Controller>.
 // A <fieldset> with a <legend> is what tells screen readers the buttons belong together and what the question is.

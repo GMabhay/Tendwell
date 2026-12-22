@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { Controller } from 'react-hook-form'
 import { FieldError, FieldHint } from './FieldParts'
-import { describedBy } from './fieldUtils'
+import { describedBy } from './utils/fieldUtils'
 
 // Single checkbox connected to React Hook Form through <Controller>.
 // The whole label text is clickable. The stored value is true or false.
