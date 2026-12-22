@@ -205,6 +205,11 @@
     @apply font-display text-balance;
   }
 
+  /* The live site gives h3 headings a looser line height (1.25) than h1 and h2. */
+  h3 {
+    @apply leading-tight;
+  }
+
   p {
     @apply text-pretty;
   }

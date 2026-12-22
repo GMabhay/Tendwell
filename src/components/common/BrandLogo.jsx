@@ -1,3 +1,6 @@
+import logoLight from '../../assets/svgs/logo-light.svg'
+import logo from '../../assets/svgs/logo.svg'
+
 export function BrandLogo({ variant = 'dark', className = '' }) {
   const isLight = variant === 'light'
 
@@ -8,8 +11,8 @@ export function BrandLogo({ variant = 'dark', className = '' }) {
       aria-label="Tendwell home"
     >
       <img
-        src={isLight ? '/logo-light.svg' : '/logo.svg'}
-        alt=""
+        src={isLight ? logoLight : logo}
+        alt="TendWell"
         width="36"
         height="36"
         className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:scale-105 max-[480px]:h-8 max-[480px]:w-8"

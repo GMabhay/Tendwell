@@ -1,3 +1,8 @@
+import frontPageHero from '../assets/images/front-page-hero.jpg'
+import checkPine from '../assets/svgs/check-pine.svg'
+import shieldPine from '../assets/svgs/shield-pine.svg'
+import sparkline from '../assets/svgs/sparkline.svg'
+
 export const HERO_CONTENT = {
   eyebrow: 'RIVER RESTORATION NONPROFIT, SINCE 2009',
   headingStart: 'Rivers recover when',
@@ -15,16 +20,16 @@ export const HERO_CONTENT = {
   },
   trustItems: [
     {
-      icon: '/svgs/shield-pine.svg',
+      icon: shieldPine,
       text: '82 cents of each dollar goes to field programs',
     },
     {
-      icon: '/svgs/check-pine.svg',
+      icon: checkPine,
       text: 'Independent audit, 2025',
     },
   ],
   image: {
-    src: '/images/front-page-hero.jpg',
+    src: frontPageHero,
     alt: 'Sunlight filtering through lush forest trees over a clear, restored river bend',
   },
   statusBadge: {
@@ -34,6 +39,6 @@ export const HERO_CONTENT = {
     label: 'Water clarity, Alder River',
     value: '+38%',
     period: 'since 2022',
-    chartSrc: '/svgs/sparkline.svg',
+    chartSrc: sparkline,
   },
 }

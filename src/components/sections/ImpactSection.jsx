@@ -1,3 +1,4 @@
+import arrowPine from '../../assets/svgs/arrow-pine.svg'
 import { IMPACT_CONTENT } from '../../data/impact'
 import { CountUp } from '../common/CountUp'
 import { UnderlineLink } from '../common/UnderlineLink'
@@ -23,7 +24,7 @@ export function ImpactSection() {
           >
             <span>{IMPACT_CONTENT.link.label}</span>
             <img
-              src="/svgs/arrow-pine.svg"
+              src={arrowPine}
               alt=""
               width="20"
               height="20"

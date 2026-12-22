@@ -2,6 +2,7 @@ import { AnnouncementBar } from './components/layout/AnnouncementBar'
 import { Navbar } from './components/layout/Navbar'
 import { HeroSection } from './components/sections/HeroSection'
 import { ImpactSection } from './components/sections/ImpactSection'
+import { CampaignSection } from './components/sections/CampaignSection'
 import { ProgramsSection } from './components/sections/ProgramsSection'
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <HeroSection />
         <ImpactSection />
         <ProgramsSection />
+        <CampaignSection />
       </main>
     </div>
   )

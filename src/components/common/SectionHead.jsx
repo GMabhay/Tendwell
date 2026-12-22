@@ -1,3 +1,4 @@
+import arrowPine from '../../assets/svgs/arrow-pine.svg'
 import { Eyebrow } from './Eyebrow'
 import { Reveal } from './Reveal'
 import { UnderlineLink } from './UnderlineLink'
@@ -27,7 +28,7 @@ export function SectionHead({ id, eyebrow, heading, headingAccent, description, 
           >
             <span>{link.label}</span>
             <img
-              src="/svgs/arrow-pine.svg"
+              src={arrowPine}
               alt=""
               width="20"
               height="20"

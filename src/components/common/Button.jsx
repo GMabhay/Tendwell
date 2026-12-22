@@ -3,6 +3,8 @@ const VARIANT_CLASSES = {
     'bg-sun text-ink border-transparent hover:bg-sun-hover hover:-translate-y-0.5 hover:shadow-[var(--shadow-btn-primary)] active:translate-y-0',
   secondary:
     'bg-transparent text-ink border-line-strong hover:border-ink hover:bg-ivory hover:-translate-y-0.5 hover:shadow-[var(--shadow-btn-secondary)] active:translate-y-0',
+  // Solid green button, used for the main action inside the donation form.
+  pine: 'bg-pine text-cream border-transparent hover:bg-forest hover:-translate-y-0.5 active:translate-y-0',
 }
 
 // Sizes match the live site: md is 52px tall at 17px text, sm is 44px tall at 15px text.

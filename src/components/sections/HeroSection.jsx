@@ -1,3 +1,5 @@
+import arrowInk from '../../assets/svgs/arrow-ink.svg'
+import heroWave from '../../assets/svgs/hero-wave.svg'
 import { HERO_CONTENT } from '../../data/hero'
 import { Button } from '../common/Button'
 import { RippleDot } from '../common/RippleDot'
@@ -39,7 +41,7 @@ export function HeroSection() {
             <Button href={HERO_CONTENT.primaryCta.href} variant="primary" size="md">
               <span>{HERO_CONTENT.primaryCta.label}</span>
               <img
-                src="/svgs/arrow-ink.svg"
+                src={arrowInk}
                 alt=""
                 width="20"
                 height="20"
@@ -129,7 +131,7 @@ export function HeroSection() {
 
       {/* Sand-coloured wave that flows into the impact section below; -mb-px hides any hairline seam. */}
       <img
-        src="/svgs/hero-wave.svg"
+        src={heroWave}
         alt=""
         width="1440"
         height="90"

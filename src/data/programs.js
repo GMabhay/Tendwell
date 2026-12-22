@@ -1,3 +1,8 @@
+import cleanWaterWatch from '../assets/images/clean-water-watch-portrait.jpg'
+import riverSchools from '../assets/images/river-schools-portrait.jpg'
+import riverbankRestoration from '../assets/images/riverbank-restoration-portrait.jpg'
+import villageNurseries from '../assets/images/village-nurseries-portrait.jpg'
+
 export const PROGRAMS_CONTENT = {
   eyebrow: 'What we do',
   heading: 'Four programs. One river at a time,',
@@ -21,7 +26,7 @@ export const PROGRAMS_CONTENT = {
         { label: 'Restored in 2026', value: '61 miles' },
       ],
       image: {
-        src: '/images/riverbank-restoration-portrait.jpg',
+        src: riverbankRestoration,
         alt: 'Old willow trees line the bank of a slow river in evening light.',
       },
     },
@@ -32,7 +37,7 @@ export const PROGRAMS_CONTENT = {
       href: '#clean-water-watch',
       text: 'Trained local teams test the water every two weeks and post the results in public. When numbers drop, the source gets found fast.',
       image: {
-        src: '/images/clean-water-watch-portrait.jpg',
+        src: cleanWaterWatch,
         alt: 'A clear blue pool in a forest stream, with green plants on both sides.',
       },
     },
@@ -43,7 +48,7 @@ export const PROGRAMS_CONTENT = {
       href: '#village-nurseries',
       text: 'Each site grows its own seedlings from seed collected nearby. Nurseries are run as small local businesses that keep going after we leave.',
       image: {
-        src: '/images/village-nurseries-portrait.jpg',
+        src: villageNurseries,
         alt: 'Young tree seedlings growing close together in nursery pots.',
       },
     },
@@ -58,7 +63,7 @@ export const PROGRAMS_CONTENT = {
         { label: 'Students in 2026', value: '11,400' },
       ],
       image: {
-        src: '/images/river-schools-portrait.jpg',
+        src: riverSchools,
         alt: 'A boy with a net looks for river life in a shallow stream.',
       },
     },

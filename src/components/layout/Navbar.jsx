@@ -1,4 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import arrowPine from '../../assets/svgs/arrow-pine.svg'
+import chevronInk from '../../assets/svgs/chevron-ink.svg'
+import closeInk from '../../assets/svgs/close-ink.svg'
+import heartInk from '../../assets/svgs/heart-ink.svg'
+import menuInk from '../../assets/svgs/menu-ink.svg'
 import { NAV_ITEMS } from '../../data/navigation'
 import { BrandLogo } from '../common/BrandLogo'
 import { Button } from '../common/Button'
@@ -25,7 +30,7 @@ function OverviewLink({ item, onNavigate }) {
     >
       <span>Overview: {item.label}</span>
       <img
-        src="/svgs/arrow-pine.svg"
+        src={arrowPine}
         alt=""
         width="20"
         height="20"
@@ -179,7 +184,7 @@ export function Navbar() {
                   >
                     <span>{item.label}</span>
                     <img
-                      src="/svgs/chevron-ink.svg"
+                      src={chevronInk}
                       alt=""
                       width="16"
                       height="16"
@@ -232,7 +237,7 @@ export function Navbar() {
 
         <Button href="#donate" variant="primary" size="sm" className="max-[480px]:px-[1.125rem]">
           <img
-            src="/svgs/heart-ink.svg"
+            src={heartInk}
             alt=""
             width="18"
             height="18"
@@ -252,7 +257,7 @@ export function Navbar() {
           className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink/28 transition-colors hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine nav:hidden"
         >
           <img
-            src={mobileMenuOpen ? '/svgs/close-ink.svg' : '/svgs/menu-ink.svg'}
+            src={mobileMenuOpen ? closeInk : menuInk}
             alt=""
             width="20"
             height="20"
@@ -301,7 +306,7 @@ export function Navbar() {
                   >
                     <span>{item.label}</span>
                     <img
-                      src="/svgs/chevron-ink.svg"
+                      src={chevronInk}
                       alt=""
                       width="24"
                       height="24"

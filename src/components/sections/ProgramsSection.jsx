@@ -1,3 +1,4 @@
+import arrowCream from '../../assets/svgs/arrow-cream.svg'
 import { PROGRAMS_CONTENT } from '../../data/programs'
 import { Reveal } from '../common/Reveal'
 import { SectionHead } from '../common/SectionHead'
@@ -36,7 +37,7 @@ function ProgramCard({ program, index }) {
           </p>
 
           {/* The link's ::after stretches over the whole card, so the entire card is clickable. */}
-          <h3 className="text-[clamp(1.625rem,1.35rem+1.1vw,2.125rem)] leading-[1.06] tracking-[-0.02em]">
+          <h3 className="text-[clamp(1.625rem,1.35rem+1.1vw,2.125rem)] tracking-[-0.02em]">
             <a
               href={program.href}
               className="text-inherit after:absolute after:inset-0 after:rounded-[28px] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-pine"
@@ -64,7 +65,7 @@ function ProgramCard({ program, index }) {
             className="mt-3 inline-flex items-center gap-2 font-semibold text-forest"
           >
             <span className="grid h-9 w-9 place-items-center rounded-full bg-ink transition-[background-color,translate] duration-350 ease-soft group-hover/program:translate-x-1 group-hover/program:bg-pine">
-              <img src="/svgs/arrow-cream.svg" alt="" width="20" height="20" className="h-5 w-5" />
+              <img src={arrowCream} alt="" width="20" height="20" className="h-5 w-5" />
             </span>
             Explore the program
           </p>
