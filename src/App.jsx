@@ -5,6 +5,7 @@ import { HeroSection } from './components/sections/HeroSection'
 import { ImpactSection } from './components/sections/ImpactSection'
 import { CampaignSection } from './components/sections/CampaignSection'
 import { ProgramsSection } from './components/sections/ProgramsSection'
+import { NewsSection } from './components/sections/NewsSection'
 import { PartnersSection } from './components/sections/PartnersSection'
 import { QuoteSection } from './components/sections/QuoteSection'
 import { StorySection } from './components/sections/StorySection'
@@ -33,6 +34,7 @@ function App() {
         <WaysSection />
         <PartnersSection />
         <QuoteSection />
+        <NewsSection />
       </main>
     </div>
   )
