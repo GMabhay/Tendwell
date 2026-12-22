@@ -84,7 +84,7 @@
   --color-ivory: #fffdf8;
   --color-sand: #efe7d6;
   --color-line: #dcd8cd;
-  --color-line-strong: #c6c1b5;
+  --color-line-strong: rgba(22, 48, 42, 0.28);
   --color-forest: #12352e;
   --color-ink: #16302a;
   --color-ink-muted: #485c55;
