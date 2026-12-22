@@ -2,15 +2,25 @@ import { AnnouncementBar } from './components/layout/AnnouncementBar'
 import { Navbar } from './components/layout/Navbar'
 import { HeroSection } from './components/sections/HeroSection'
 import { ImpactSection } from './components/sections/ImpactSection'
+import { ProgramsSection } from './components/sections/ProgramsSection'
 
 function App() {
   return (
     <div className="min-h-screen bg-cream text-ink">
+      {/* First stop for keyboard users: jumps past the header straight to the content. */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:font-semibold focus:text-cream focus:outline-2 focus:outline-offset-2 focus:outline-sun"
+      >
+        Skip to main content
+      </a>
+
       <AnnouncementBar />
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <HeroSection />
         <ImpactSection />
+        <ProgramsSection />
       </main>
     </div>
   )

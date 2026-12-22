@@ -6,7 +6,11 @@ import { RippleDot } from '../common/RippleDot'
 // with type and spacing that scale smoothly with the screen width.
 export function HeroSection() {
   return (
-    <section id="top" className="relative overflow-x-clip bg-cream pt-[clamp(2.5rem,5vw,4.5rem)]">
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative overflow-x-clip bg-cream pt-[clamp(2.5rem,5vw,4.5rem)]"
+    >
       <div className="mx-auto grid max-w-page items-center gap-12 px-gutter pb-[clamp(3.5rem,7vw,6rem)] min-[980px]:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] min-[980px]:gap-16">
         {/* Left editorial column */}
         <div className="grid justify-items-start gap-6">
@@ -18,7 +22,10 @@ export function HeroSection() {
             {HERO_CONTENT.eyebrow}
           </p>
 
-          <h1 className="max-w-[12ch] text-[clamp(2.625rem,1.5rem+4.6vw,5rem)] leading-[1.02] tracking-[-0.03em] text-balance text-ink">
+          <h1
+            id="hero-title"
+            className="max-w-[12ch] text-[clamp(2.625rem,1.5rem+4.6vw,5rem)] leading-[1.02] tracking-[-0.03em] text-balance text-ink"
+          >
             {HERO_CONTENT.headingStart}{' '}
             <em className="font-light text-pine">{HERO_CONTENT.headingAccent}</em>{' '}
             {HERO_CONTENT.headingEnd}
@@ -45,7 +52,10 @@ export function HeroSection() {
             </Button>
           </div>
 
-          <ul className="mt-4 flex w-full max-w-[34rem] flex-wrap gap-x-8 gap-y-3 border-t border-ink/14 pt-6 text-[0.9375rem] text-ink-muted">
+          <ul
+            role="list"
+            className="mt-4 flex w-full max-w-[34rem] flex-wrap gap-x-8 gap-y-3 border-t border-ink/14 pt-6 text-[0.9375rem] text-ink-muted"
+          >
             {HERO_CONTENT.trustItems.map((item) => (
               <li key={item.text} className="flex items-center gap-2">
                 <img src={item.icon} alt="" width="20" height="20" className="h-5 w-5 shrink-0" />
@@ -91,24 +101,25 @@ export function HeroSection() {
           {/* Floating card: Water clarity metric */}
           <div className="absolute bottom-[9%] -left-2 z-20 min-[600px]:-left-8">
             <div className="grid w-54 animate-float-alt gap-2 rounded-[18px] bg-ivory p-4 shadow-soft will-change-transform motion-reduce:animate-none">
-              <div className="flex items-center gap-2">
-                <p className="text-[0.8125rem] font-semibold tracking-[0.02em] text-ink-muted">
+              {/* A label and its value, so a description list; the chart below is decorative
+                  because the value already says "+38% since 2022". */}
+              <dl className="grid gap-2">
+                <dt className="text-[0.8125rem] font-semibold tracking-[0.02em] text-ink-muted">
                   {HERO_CONTENT.metricCard.label}
-                </p>
-              </div>
-
-              <p className="flex items-baseline gap-1.5">
-                <span className="font-display text-[1.75rem] leading-none tracking-[-0.02em] text-ink">
-                  {HERO_CONTENT.metricCard.value}
-                </span>
-                <span className="text-[0.8125rem] font-semibold text-pine">
-                  {HERO_CONTENT.metricCard.period}
-                </span>
-              </p>
+                </dt>
+                <dd className="flex items-baseline gap-1.5 leading-none">
+                  <span className="font-display text-[1.75rem] tracking-[-0.02em] text-ink">
+                    {HERO_CONTENT.metricCard.value}
+                  </span>
+                  <span className="text-[0.8125rem] font-semibold text-pine">
+                    {HERO_CONTENT.metricCard.period}
+                  </span>
+                </dd>
+              </dl>
 
               <img
                 src={HERO_CONTENT.metricCard.chartSrc}
-                alt="Water clarity upward trend since 2022"
+                alt=""
                 className="block h-10 w-full object-fill"
               />
             </div>

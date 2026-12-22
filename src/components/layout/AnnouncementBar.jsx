@@ -24,7 +24,7 @@ export function AnnouncementBar() {
         </p>
 
         <nav aria-label="Utility navigation">
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 whitespace-nowrap">
+          <ul role="list" className="flex flex-wrap items-center gap-x-6 gap-y-1 whitespace-nowrap">
             {UTILITY_LINKS.map((link) => (
               <li key={link.label}>
                 <a
