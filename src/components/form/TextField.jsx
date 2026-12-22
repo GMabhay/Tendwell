@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { Controller } from 'react-hook-form'
 import { FieldError, FieldHint, FieldLabel } from './FieldParts'
-import { controlClasses, describedBy } from './fieldUtils'
+import { controlClasses, describedBy } from './utils/fieldUtils'
 
 // Text input or textarea connected to React Hook Form through <Controller>.
 // Pass the validation `rules` here (required, pattern, validate, ...). Fields with a `required` rule get
