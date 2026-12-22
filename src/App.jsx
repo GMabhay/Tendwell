@@ -4,6 +4,7 @@ import { HeroSection } from './components/sections/HeroSection'
 import { ImpactSection } from './components/sections/ImpactSection'
 import { CampaignSection } from './components/sections/CampaignSection'
 import { ProgramsSection } from './components/sections/ProgramsSection'
+import { StorySection } from './components/sections/StorySection'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <ImpactSection />
         <ProgramsSection />
         <CampaignSection />
+        <StorySection />
       </main>
     </div>
   )

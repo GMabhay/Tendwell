@@ -39,7 +39,7 @@ export function CampaignSection() {
             >
               <a
                 href={href}
-                className="text-inherit focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun"
+                className="text-inherit decoration-2 underline-offset-6 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun"
               >
                 {heading} <em className="font-light text-sun-hover">{headingAccent}</em>
               </a>
