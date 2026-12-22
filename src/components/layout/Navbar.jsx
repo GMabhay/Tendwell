@@ -8,6 +8,7 @@ import { NAV_ITEMS } from '../../data/navigation'
 import { BrandLogo } from '../common/BrandLogo'
 import { Button } from '../common/Button'
 import { UnderlineLink } from '../common/UnderlineLink'
+import { RegisterDialog } from '../forms/RegisterDialog'
 
 const ICON_TONES = {
   sage: 'bg-sage',
@@ -48,6 +49,8 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState(null)
   const [panelTop, setPanelTop] = useState(0)
+  const [registerOpen, setRegisterOpen] = useState(false)
+  const registerButtonRef = useRef(null)
   const headerRef = useRef(null)
   const menuButtonRef = useRef(null)
   const triggerRefs = useRef({})
@@ -117,6 +120,19 @@ export function Navbar() {
   }
 
   const closeMobileMenu = () => setMobileMenuOpen(false)
+
+  const openRegister = () => {
+    setMobileMenuOpen(false)
+    setOpenDropdown(null)
+    setRegisterOpen(true)
+  }
+
+  // Focus goes back to the Register button on close. Browsers do this themselves when the button had focus,
+  // but Safari does not focus a button on mouse click, so it is done here to cover every case.
+  const closeRegister = () => {
+    setRegisterOpen(false)
+    registerButtonRef.current?.focus()
+  }
 
   return (
     <header
@@ -235,15 +251,22 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <Button href="#donate" variant="primary" size="sm" className="max-[480px]:px-[1.125rem]">
+        <Button
+          ref={registerButtonRef}
+          variant="primary"
+          size="sm"
+          aria-haspopup="dialog"
+          onClick={openRegister}
+          className="max-[480px]:px-[1.125rem]"
+        >
           <img
             src={heartInk}
             alt=""
             width="18"
             height="18"
-            className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-110 max-[480px]:hidden"
+            className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-110"
           />
-          <span>Donate</span>
+          <span>Register</span>
         </Button>
 
         {/* Menu button (below 1080px). The label stays "Menu"; aria-expanded announces open or closed. */}
@@ -346,6 +369,8 @@ export function Navbar() {
           </ul>
         </nav>
       </div>
+
+      <RegisterDialog open={registerOpen} onClose={closeRegister} />
     </header>
   )
 }
